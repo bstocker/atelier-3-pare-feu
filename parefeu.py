@@ -139,7 +139,7 @@ def lire_activation(texte):
 class PareFeu:
     """Relit les fichiers à chaque message.
 
-    Si un fichier contient une erreur, les derniers réglages corrects restent
+    Si un fichier contient une erreur, ses derniers réglages corrects restent
     en place et l'erreur est affichée.
     """
 
@@ -149,15 +149,22 @@ class PareFeu:
         self.erreur = ""
 
     def relire(self):
+        # Les deux fichiers sont lus séparément : « pare_feu = non » désactive
+        # toujours le pare-feu, même si regles.txt contient une erreur.
+        erreurs = []
         try:
-            actif = lire_activation(FICHIER_REGLAGES.read_text(encoding="utf-8"))
-            regles = lire_regles(FICHIER_REGLES.read_text(encoding="utf-8"))
+            self.actif = lire_activation(FICHIER_REGLAGES.read_text(encoding="utf-8"))
         except RegleIncorrecte as erreur:
-            self.erreur = str(erreur)
+            erreurs.append(str(erreur))
         except (OSError, UnicodeDecodeError):
-            self.erreur = "regles.txt ou reglages.ini est introuvable ou illisible."
-        else:
-            self.actif, self.regles, self.erreur = actif, regles, ""
+            erreurs.append("reglages.ini est introuvable ou illisible.")
+        try:
+            self.regles = lire_regles(FICHIER_REGLES.read_text(encoding="utf-8"))
+        except RegleIncorrecte as erreur:
+            erreurs.append(str(erreur))
+        except (OSError, UnicodeDecodeError):
+            erreurs.append("regles.txt est introuvable ou illisible.")
+        self.erreur = " ".join(erreurs)
 
     def laisse_passer(self, message):
         """Le message passe si chacun de ses registres est autorisé."""
