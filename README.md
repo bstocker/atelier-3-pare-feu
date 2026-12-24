@@ -16,7 +16,7 @@ Trois mots à connaître :
 
 ## Étape 1 : préparer votre espace de travail
 
-1. Cliquez sur **Use this template**, puis **Create a new repository**. Donnez-lui un nom, par exemple `mon-atelier-3`, et choisissez **Private**.
+1. Cliquez sur **Use this template**, puis **Create a new repository**. Donnez-lui un nom, par exemple `mon-atelier-3`, et choisissez **Public**.
 2. Dans votre copie, cliquez sur **Code**, puis **Codespaces**, puis **Create codespace on main**.
 3. Dans le terminal, démarrez l'usine, puis cliquez sur **Open in Browser** :
 
@@ -26,7 +26,7 @@ Trois mots à connaître :
 
 ✅ Le convoyeur avance et la page affiche « Pare-feu : désactivé ».
 
-> Une croix rouge apparaît sur la page de votre copie, dans GitHub ? C'est normal. GitHub vérifie déjà votre pare-feu, qui n'existe pas encore. Votre but est de la faire passer au vert.
+> Une croix rouge apparaît sur la page de votre copie, dans GitHub, et vous recevez peut-être un e-mail d'échec ? C'est normal. GitHub vérifie déjà votre pare-feu, qui n'existe pas encore. Cela recommence à chaque `git push`, tant que vos règles ne sont pas terminées.
 
 ## Étape 2 : analyser le trafic
 
@@ -88,6 +88,9 @@ python3 attaques.py 3
 
 1. Ouvrez `reglages.ini` et remplacez `pare_feu = non` par `pare_feu = oui`. Le fichier s'enregistre tout seul et le pare-feu s'active aussitôt.
 2. Attendez cinq secondes, puis regardez la page. Essayez aussi d'arrêter le convoyeur avec le code.
+
+   > L'état devient « Inconnu », les nombres deviennent « ? » et l'image du convoyeur se fige. **L'usine n'est pas en panne :** votre pare-feu n'a encore aucune règle, donc il bloque aussi les postes utiles. Relancer `usine.py` n'y change rien. C'est l'étape 5 qui rétablit l'affichage.
+
 3. Répondez à la **question 5**.
 
 ✅ Les attaques ne passent plus, mais l'opérateur non plus. Un pare-feu qui bloque tout n'est pas une solution.
@@ -115,7 +118,7 @@ autoriser 192.168.1.99 fonction 6 registre 8 valeur 10-20
 
 Méthode conseillée :
 
-1. Partez de votre tableau de la question 1. Écartez les postes qui n'ont rien à faire là.
+1. Partez de votre tableau de la question 1. N'écrivez aucune règle pour les postes à ne pas autoriser.
 2. Écrivez **une** règle, attendez cinq secondes et regardez ce qui change sur la page.
 3. Continuez jusqu'à ce que l'opérateur et la supervision travaillent normalement.
 4. Relisez chaque règle en vous demandant : « Est-ce que j'autorise plus que nécessaire ? »

@@ -8,7 +8,7 @@
 
 Qui parle à l'automate ? Faites une ligne par poste et par fonction. Ajoutez des lignes si nécessaire.
 
-| Adresse | Nom du poste | Fonction (3 ou 6) | Registres | Valeurs envoyées | En a-t-il besoin ? Pourquoi ? |
+| Adresse | Nom du poste | Fonction (3 ou 6) | Registres | Valeurs envoyées | Faut-il l'autoriser ? Pourquoi ? |
 |---|---|---|---|---|---|
 | … | … | … | … | … | … |
 | … | … | … | … | … | … |

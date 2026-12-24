@@ -129,7 +129,7 @@ function montrerTexte(id, texte) {
   $(id).textContent = texte;
   $(id).hidden = !texte;
 }
-function montrerConvoyeur(ecran, supervision) {
+function montrerConvoyeur(ecran, supervision, pareFeu) {
   // Registres : 1 marche, 2 vitesse, 3 pièces bonnes, 4 pièces tombées.
   etat = ecran ? { en_marche: ecran[1] === 1, vitesse: ecran[2] } : { en_marche: false, vitesse: 1 };
   $("etat").textContent = !ecran ? "Inconnu" : etat.en_marche ? "En marche" : "Arrêté";
@@ -141,14 +141,20 @@ function montrerConvoyeur(ecran, supervision) {
   const aveugles = [];
   if (!ecran) aveugles.push("L'écran opérateur (192.168.1.20)");
   if (!supervision) aveugles.push("La supervision (192.168.1.30)");
-  montrerTexte("sans-donnees", aveugles.map(nom => nom + " ne reçoit plus de données de l'automate.").join(" "));
+  let texte = aveugles.map(nom => nom + " ne reçoit plus de données de l'automate.").join(" ");
+  if (texte && pareFeu.actif) {
+    texte += pareFeu.regles === 0
+      ? " L'usine n'est pas en panne : le pare-feu bloque tout, car regles.txt ne contient encore aucune règle."
+      : " L'usine n'est pas en panne : il manque une règle de lecture (fonction 3) dans regles.txt.";
+  }
+  montrerTexte("sans-donnees", texte);
 }
 async function actualiser() {
   try {
     const r = await fetch("etat");
     if (!r.ok) throw new Error();
     const recu = await r.json();
-    montrerConvoyeur(recu.ecran, recu.supervision);
+    montrerConvoyeur(recu.ecran, recu.supervision, recu.pare_feu);
     const pf = recu.pare_feu;
     $("pare-feu").textContent = !pf.actif ? "désactivé"
       : `activé, ${pf.regles} règle${pf.regles > 1 ? "s" : ""}`;

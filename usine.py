@@ -452,12 +452,19 @@ def demarrer():
         ecoute.ouvrir()
         demarrer_automate(vitesse)
     except OSError:
-        raise SystemExit("La mini-usine tourne déjà dans un autre terminal.")
+        raise SystemExit(
+            "La mini-usine tourne déjà dans un autre terminal. Si vous ne la trouvez "
+            "pas, fermez tous les terminaux avec la corbeille, puis recommencez."
+        )
     for poste in (ecran, supervision, poste_inconnu, alerte):
         threading.Thread(target=poste.surveiller, daemon=True).start()
     print("La mini-usine est démarrée.")
     print("Ouvrez-la avec le bouton « Open in Browser », ou depuis l'onglet PORTS.")
     print("Pour l'éteindre : Ctrl + C")
+    pare_feu.relire()
+    if pare_feu.actif and not pare_feu.regles:
+        print("\nAttention : le pare-feu est activé, mais il n'a aucune règle correcte.")
+        print("Il bloque tout, y compris l'écran opérateur. Complétez regles.txt.")
     print("\nLes ordres et les alertes s'affichent ci-dessous.", flush=True)
     try:
         page.serve_forever()
